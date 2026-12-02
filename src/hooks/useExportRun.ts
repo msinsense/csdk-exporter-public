@@ -2,12 +2,12 @@ import type { QueryResultData } from '@sisense/sdk-data';
 import { useExecuteQuery, useGetWidgetModel } from '@sisense/sdk-ui';
 import { useEffect, useRef } from 'react';
 import { debugLog } from '@/lib/debug-log';
-import { getErrorMessage } from '@/lib/error-message';
 import { toColumnFormats } from '@/lib/excel-number-format';
 import { createEncoder, type ExportEncoder, FILE_TYPES } from '@/lib/export-format';
 import { createFileSink, type FileSink } from '@/lib/file-sink';
 import { XLSX_MAX_DATA_ROWS, type XlsxOptions } from '@/lib/to-xlsx';
 import { toValueFormats, toWidgetQueryParams } from '@/lib/widget-query';
+import { getErrorMessage } from '@/shared/bootstrap';
 import { useExportStore } from '@/store/export-store';
 
 // A page whose offset has never been queried before can take several

@@ -1,8 +1,9 @@
 import type { DashboardModel } from '@sisense/sdk-ui';
 import { Loader2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { getDisplayTitle, getErrorMessage, useDashboards } from '@/shared/bootstrap';
+import { Button } from '@/shared/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
 import {
   Combobox,
   ComboboxContent,
@@ -11,10 +12,7 @@ import {
   ComboboxItem,
   ComboboxList,
   useFilter,
-} from '@/components/ui/combobox';
-import { useDashboards } from '@/hooks/useDashboards';
-import { getDisplayTitle } from '@/lib/display-name';
-import { getErrorMessage } from '@/lib/error-message';
+} from '@/shared/ui/combobox';
 import { useExportStore } from '@/store/export-store';
 
 const PAGE_SIZE = 20;

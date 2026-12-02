@@ -3,8 +3,12 @@ import type { TableStyleOptions, WidgetModel } from '@sisense/sdk-ui';
 import { FiltersPanel, Table, useGetWidgetModel, widgetModelTranslator } from '@sisense/sdk-ui';
 import { Loader2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useDashboardWidgets } from '@/hooks/useDashboardWidgets';
+import { mergeFilters } from '@/lib/flatten-pivot-query';
+import { toWidgetQueryParams } from '@/lib/widget-query';
+import { getDisplayTitle, getErrorMessage } from '@/shared/bootstrap';
+import { Button } from '@/shared/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
 import {
   Combobox,
   ComboboxContent,
@@ -13,12 +17,7 @@ import {
   ComboboxItem,
   ComboboxList,
   useFilter,
-} from '@/components/ui/combobox';
-import { useDashboardWidgets } from '@/hooks/useDashboardWidgets';
-import { getDisplayTitle } from '@/lib/display-name';
-import { getErrorMessage } from '@/lib/error-message';
-import { mergeFilters } from '@/lib/flatten-pivot-query';
-import { toWidgetQueryParams } from '@/lib/widget-query';
+} from '@/shared/ui/combobox';
 import { useExportStore } from '@/store/export-store';
 
 const PAGE_SIZE = 20;

@@ -1,5 +1,5 @@
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/shared/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 
 export const PLUGIN_ZIP_URL = `${import.meta.env.BASE_URL}csdkExporter.zip`;
 export const SISENSE_ADD_ONS_DOCS_URL =

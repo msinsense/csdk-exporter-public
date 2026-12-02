@@ -84,7 +84,7 @@ Text, filter and custom widgets have no data and are never exported.
 
 ## Build from source
 
-Requires Node 24 or later.
+Requires Node 24.15 or later.
 
 ```bash
 npm ci

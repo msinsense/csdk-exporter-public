@@ -2,12 +2,7 @@ import type { DataSource } from '@sisense/sdk-data';
 
 export type WizardStep = 'connect' | 'dashboard' | 'widget' | 'export' | 'done';
 
-export interface ConnectionInfo {
-  url: string;
-  token: string;
-  /** Use the Sisense session of the page that opened the app instead of a token. */
-  useSession?: boolean;
-}
+export type { ConnectionInfo } from '@/shared/bootstrap';
 
 export interface DashboardSummary {
   oid: string;

@@ -1,15 +1,15 @@
 import { Loader2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
-import { Progress } from '@/components/ui/progress';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useEstimatedRowCount } from '@/hooks/useEstimatedRowCount';
 import { resetExportSink, useExportRun } from '@/hooks/useExportRun';
 import { useMemoryUsage } from '@/hooks/useMemoryUsage';
 import { formatDuration } from '@/lib/format-duration';
 import { XLSX_MAX_DATA_ROWS } from '@/lib/to-xlsx';
+import { Button } from '@/shared/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card';
+import { Label } from '@/shared/ui/label';
+import { Progress } from '@/shared/ui/progress';
+import { RadioGroup, RadioGroupItem } from '@/shared/ui/radio-group';
 import { useExportStore } from '@/store/export-store';
 import type { ExportFormat } from '@/types/export';
 

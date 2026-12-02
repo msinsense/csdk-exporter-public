@@ -1,5 +1,4 @@
 import { ConnectionForm } from '@/components/ConnectionForm';
-import { CorsNotice } from '@/components/CorsNotice';
 import { DashboardPicker } from '@/components/DashboardPicker';
 import { ExportProgress } from '@/components/ExportProgress';
 import { ExportSummary } from '@/components/ExportSummary';
@@ -9,6 +8,7 @@ import { SisenseConnection } from '@/components/SisenseConnection';
 import { WidgetPicker } from '@/components/WidgetPicker';
 import { WizardNav } from '@/components/WizardNav';
 import { useExportGuard } from '@/hooks/useExportGuard';
+import { CorsNotice } from '@/shared/bootstrap';
 import { useExportStore } from '@/store/export-store';
 
 function WizardStep() {
