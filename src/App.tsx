@@ -43,7 +43,7 @@ function App() {
       ) : (
         <>
           <div className="flex max-w-sm flex-col items-center gap-1 text-center">
-            <h1 className="text-xl font-semibold">CSDK Extract Application</h1>
+            <h1 className="text-xl font-semibold">CSDK Exporter</h1>
             <p className="text-sm text-muted-foreground">
               Export large Sisense widget datasets to CSV or Excel directly from the browser,
               without waiting for the full result set to render.

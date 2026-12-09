@@ -11,7 +11,7 @@ describe('App', () => {
 
   it('introduces what the app does, on the home screen', () => {
     render(<App />);
-    expect(screen.getByText('CSDK Extract Application')).toBeInTheDocument();
+    expect(screen.getByText('CSDK Exporter')).toBeInTheDocument();
     expect(screen.getByText(/Export large Sisense widget datasets/)).toBeInTheDocument();
   });
 
