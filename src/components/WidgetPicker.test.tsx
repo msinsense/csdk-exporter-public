@@ -353,7 +353,7 @@ describe('WidgetPicker preview', () => {
     toPivotTableWidgetProps.mockReturnValue({
       dataSource: 'Sample ECommerce',
       dataOptions: {},
-      filters: [{ name: 'f1', attribute: { name: 'Country' }, config: { guid: 'g1' } }],
+      filters: [{ name: 'f1', title: 'Country' }],
     });
     render(<WidgetPicker />);
 

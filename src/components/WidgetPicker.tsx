@@ -321,7 +321,7 @@ function WidgetOwnFilters({ filters }: { filters: Filter[] | FilterRelations | u
       <p className="text-xs text-muted-foreground">Saved on the widget, always applied.</p>
       <ul className="text-sm text-muted-foreground">
         {filters.map((filter) => (
-          <li key={filter.config?.guid ?? filter.name}>{filter.attribute?.name ?? filter.name}</li>
+          <li key={filter.name}>{filter.title || filter.name}</li>
         ))}
       </ul>
     </div>

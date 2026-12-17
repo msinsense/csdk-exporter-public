@@ -18,7 +18,31 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended"
+      "preset": "recommended",
+      "style": {
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": [
+                  "@sisense/*",
+                  "!@sisense/sdk-ui",
+                  "!@sisense/sdk-ui/**",
+                  "!@sisense/sdk-data",
+                  "!@sisense/sdk-data/**"
+                ],
+                "message": "Only @sisense/sdk-ui and @sisense/sdk-data are public Compose SDK entry points."
+              },
+              {
+                "group": ["**/combobox"],
+                "importNamePattern": "useFilteredItems",
+                "message": "useFilteredItems returns the limit-capped list, not the true match count. Filter with useComboboxFilter yourself."
+              }
+            ]
+          }
+        }
+      }
     },
     "domains": {
       "react": "recommended"
@@ -41,5 +65,89 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["packages/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@sisense/*",
+                      "!@sisense/sdk-ui",
+                      "!@sisense/sdk-ui/**",
+                      "!@sisense/sdk-data",
+                      "!@sisense/sdk-data/**"
+                    ],
+                    "message": "Only @sisense/sdk-ui and @sisense/sdk-data are public Compose SDK entry points."
+                  },
+                  {
+                    "group": ["@/**"],
+                    "message": "Shared packages cannot use the @/ alias: it points into whichever app compiles them."
+                  },
+                  {
+                    "group": ["**/apps/**"],
+                    "message": "Packages must not import from apps."
+                  },
+                  {
+                    "group": ["**/combobox"],
+                    "importNamePattern": "useFilteredItems",
+                    "message": "useFilteredItems returns the limit-capped list, not the true match count. Filter with useComboboxFilter yourself."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/csdk-exporter/src/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@sisense/*",
+                      "!@sisense/sdk-ui",
+                      "!@sisense/sdk-ui/**",
+                      "!@sisense/sdk-data",
+                      "!@sisense/sdk-data/**"
+                    ],
+                    "message": "Only @sisense/sdk-ui and @sisense/sdk-data are public Compose SDK entry points."
+                  },
+                  {
+                    "group": ["**/combobox"],
+                    "importNamePattern": "useFilteredItems",
+                    "message": "useFilteredItems returns the limit-capped list, not the true match count. Filter with useComboboxFilter yourself."
+                  }
+                ],
+                "paths": {
+                  "@sisense/sdk-ui": {
+                    "importNames": [
+                      "useExecuteQueryByWidgetId",
+                      "useExecutePivotQuery",
+                      "ExecuteQueryByWidgetId",
+                      "ExecutePivotQuery",
+                      "executePivotQuery"
+                    ],
+                    "message": "Pivot widget queries ignore offset, so paged exports repeat page 1 forever. Flatten with toFlatQueryParams and use useExecuteQuery."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

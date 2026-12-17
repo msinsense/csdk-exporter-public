@@ -384,7 +384,7 @@ describe('useExportStore', () => {
   });
 
   describe('fileFormat', () => {
-    it('defaults to xlsx and survives starting a new export', () => {
+    it('defaults to xlsx, the customer requirement, and survives starting a new export', () => {
       expect(useExportStore.getState().fileFormat).toBe('xlsx');
       useExportStore.getState().setFileFormat('csv');
       useExportStore.getState().startExport();
